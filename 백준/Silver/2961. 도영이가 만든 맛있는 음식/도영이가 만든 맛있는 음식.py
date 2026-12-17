@@ -1,20 +1,20 @@
-import sys
-# input = sys.stdin.readline
+# 2961. 도영이가 만든 맛있는 음식
 
 N = int(input())
-arr = []
-comb = []
-for _ in range(N):
-    arr.append(list(map(int, input().split())))
 
-ans = float('inf')
-for i in range(1<<N):
-    S, B = 1, 0
+foods = [list(map(int, input().split())) for _ in range(N)]
+
+answer = float("inf")
+
+for i in range(1, 1 << N):
+    sour = 1
+    bitter = 0
+
     for j in range(N):
         if i & (1 << j):
-            S *= arr[j][0]
-            B += arr[j][1]
-    if i:
-        ans = min(ans, abs(S-B))
+            sour *= foods[j][0]
+            bitter += foods[j][1]
 
-print(ans)
+    answer = min(answer, abs(sour - bitter))
+
+print(answer)
